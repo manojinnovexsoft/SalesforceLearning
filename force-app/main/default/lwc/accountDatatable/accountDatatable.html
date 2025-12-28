@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Editable Account List" icon-name="standard:account">
+        <template if:true={data}>
+            <lightning-datatable
+                key-field="Id"
+                data={data}
+                columns={columns}
+                draft-values={draftValues}
+                onsave={handleSave}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+
+       <!-- <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_medium">
+                Error loading accounts
+            </p>
+        </template>-->
+    </lightning-card>
+</template>
