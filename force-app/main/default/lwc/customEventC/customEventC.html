@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Child Component">
+        <div class="slds-p-around_medium">
+
+            <template if:true={accountList}>
+                <template for:each={accountList} for:item="acc">
+                    <p key={acc.id}>{acc.name} - {acc.type}</p>
+                </template>
+            </template>
+
+            <lightning-button
+                label="Send Updated Data to Parent"
+                class="slds-m-top_small"
+                onclick={sendToParent}>
+            </lightning-button>
+
+        </div>
+    </lightning-card>
+</template>

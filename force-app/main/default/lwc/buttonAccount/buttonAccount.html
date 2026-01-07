@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Account Button Example" icon-name="standard:account">
+        
+        <!-- Input Section -->
+        <div class="slds-p-around_medium">
+            <div class="slds-grid">
+                <div class="slds-col slds-size_4-of-12">
+                    <lightning-input
+                        label="Account Name"
+                        value={accountName}
+                        onchange={handleAccountNameChange}>
+                    </lightning-input>
+                </div>
+            </div>
+        </div>
+
+        <!-- Button Section -->
+        <div class="slds-p-around_medium">
+            <lightning-button
+                label="Create Account"
+                variant="brand"
+                onclick={createAccount}>
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+</template>

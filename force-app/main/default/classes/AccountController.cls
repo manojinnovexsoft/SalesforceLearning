@@ -8,4 +8,17 @@ public with sharing class AccountController {
             LIMIT 50
         ];
     }
+    @AuraEnabled
+    public static Id createAccount(String accountName, String industry) {
+        if (String.isBlank(accountName)) {
+            throw new AuraHandledException('Account Name is required');
+        }
+
+        Account acc = new Account(
+            Name = accountName,
+            Industry = industry
+        );
+        insert acc;
+        return acc.Id;
+    }
 }

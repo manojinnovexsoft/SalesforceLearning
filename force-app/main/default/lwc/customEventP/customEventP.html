@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Parent Component">
+        <div class="slds-p-around_medium">
+
+            <lightning-button
+                label="Send Data to Child"
+                variant="brand"
+                onclick={sendToChild}>
+            </lightning-button>
+
+            <c-custom-event-c
+                account-list={parentAccounts}
+                onsendaccounts={handleChildData}>
+            </c-custom-event-c>
+
+            <template if:true={receivedAccounts}>
+                <p class="slds-m-top_medium"><b>Data received from Child:</b></p>
+                <template for:each={receivedAccounts} for:item="acc">
+                    <p key={acc.id}>{acc.name} - {acc.type}</p>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
