@@ -1,0 +1,17 @@
+<template>
+    <template if:true={showLogin}>
+        <c-contact-login
+            error-message={errorMessage}
+            onlogin={handleLogin}
+            onsignupclick={handleSignupClick}>
+        </c-contact-login>
+    </template>
+
+    <template if:true={showSignup}>
+        <c-contact-signup
+            error-message={errorMessage}
+            onsignup={handleSignup}
+            onback={handleBackToLogin}>
+        </c-contact-signup>
+    </template>
+</template>
