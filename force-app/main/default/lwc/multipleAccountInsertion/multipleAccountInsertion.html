@@ -1,0 +1,75 @@
+<template>
+    <lightning-card title="Multiple Account Insertion" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <div class="slds-m-bottom_small slds-text-align_right">
+                <lightning-button
+                    label="Add Row"
+                    variant="brand"
+                    onclick={addRow}
+                    icon-name="utility:add"
+                    class="slds-m-right_x-small">
+                </lightning-button>
+                <lightning-button
+                    label="Save"
+                    variant="success"
+                    onclick={saveRow}
+                    icon-name="utility:save">
+                </lightning-button>
+            </div>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">
+                            <div class="slds-truncate" title="Account Name">Account Name</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate" title="Phone">Phone</div>
+                        </th>
+                        <th scope="col" style="width: 80px;">
+                            <div class="slds-truncate" title="Action">Action</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={accountRecordList} for:item="row">
+                        <tr key={row.rowId}>
+                            <td>
+                                <lightning-input
+                                    name="accName"
+                                    value={row.Name}
+                                    data-id={row.rowId}
+                                    onchange={handleChange}
+                                    variant="label-hidden"
+                                    placeholder="Enter Name"
+                                    required>
+                                </lightning-input>
+                            </td>
+                            <td>
+                                <lightning-input
+                                    name="accPhone"
+                                    value={row.Phone}
+                                    data-id={row.rowId}
+                                    onchange={handleChange}
+                                    variant="label-hidden"
+                                    placeholder="Enter Phone"
+                                    type="tel">
+                                </lightning-input>
+                            </td>
+                            <td class="slds-text-align_center">
+                                <lightning-button-icon
+                                    icon-name="action:delete"
+                                    variant="bare"
+                                    data-id={row.rowId}
+                                    onclick={removeRow}
+                                    alternative-text="Remove"
+                                    title="Remove"
+                                    disabled={btnDisabled}>
+                                </lightning-button-icon>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </lightning-card>
+</template>
